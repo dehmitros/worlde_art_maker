@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordle Art Maker</title>
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>Wordle
+          <span>Art Maker</span>
+        </h1>
+        <button id="theme" type="button" aria-label="Light mode" aria-pressed="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <g class="sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>
+            </g>
+            <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="controls">
+        <label for="target-word"><a target="_blank" rel="noopener noreferrer" href="https://www.tomsguide.com/news/what-is-todays-wordle-answer#section-today-s-wordle-answer">Today's word</a></label>
+        <input
+          id="target-word"
+          name="target-word"
+          type="text"
+          maxlength="5"
+          autocomplete="off"
+          placeholder="e.g. CRANE"
+          aria-label="Today's Word"
+        />
+      </section>
+
+      <section class="grid-panel">
+        <div class="palette" id="palette" aria-label="Color palette"></div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section class="legend">
+        <div class="legend-item">
+          <span class="swatch gray"></span>
+          <span>Blank: letter must come back gray</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch lime"></span>
+          <span>Lime: letter is either green or yellow</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch yellow"></span>
+          <span>Yellow: letter is in the word, different spot</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch green"></span>
+          <span>Green: letter is perfect</span>
+        </div>
+      </section>
+
+      <div class="action-row">
+        <button id="solve-btn" type="button" class="primary-btn">
+          Find matching words
+        </button>
+      </div>
+
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <script src="app.js?v=4" type="module"></script>
+  </body>
+</html>
